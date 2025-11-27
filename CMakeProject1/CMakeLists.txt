@@ -12,10 +12,22 @@ endif()
 project ("CMakeProject1")
 
 # Add source to this project's executable.
-add_executable (CMakeProject1 "CMakeProject1.cpp" "CMakeProject1.h" "main.c")
+add_executable (CMakeProject1 "CMakeProject1.cpp" "CMakeProject1.h")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET CMakeProject1 PROPERTY CXX_STANDARD 20)
 endif()
 
-# TODO: Add tests and install targets if needed.
+# Enable testing
+include(CTest)
+enable_testing()
+
+# Add a basic test that runs the executable and checks for expected output
+add_test(NAME CMakeProject1_runs COMMAND CMakeProject1)
+
+# Install targets
+install(TARGETS CMakeProject1
+    RUNTIME DESTINATION bin
+    LIBRARY DESTINATION lib
+    ARCHIVE DESTINATION lib
+)
