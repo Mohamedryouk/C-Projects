@@ -369,9 +369,6 @@ CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
 Makefile
-*.cmake
-!**/CMakePresets.json
-!**/CMakeLists.txt
 
 # CTest related
 Testing/
